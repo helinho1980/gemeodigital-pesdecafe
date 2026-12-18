@@ -403,11 +403,41 @@
         <h3>Próximos passos</h3>
         <ul>
           <li>Publicar esta página em <b>gemeodigitalpesdecafe.com.br</b></li>
-          <li>Conectar a série histórica real (INMET) ao gráfico</li>
+          <li>Acoplar Copernicus Sentinel-2 (NDVI/NDRE) + série INMET ao gráfico</li>
           <li>Instalar o primeiro kit de sensores num talhão parceiro</li>
           <li>Calibrar o modelo com uma safra inteira de observação</li>
           <li>Submeter a concepção científica do doutorado</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COPERNICUS -->
+  <section id="copernicus">
+    <h2>Copernicus acoplado: o satélite vira memória do talhão</h2>
+    <p class="sub">O Google Earth mostra uma foto bonita, mas com data e resolução variáveis — não serve como medição. O <b>Copernicus Sentinel-2</b> entrega o contrário: série temporal gratuita, repetível e citável, para o gêmeo comparar o mesmo talhão semana após semana, safra após safra.</p>
+    <div class="pipe">
+      <div class="step"><div class="num">01 · TALHÃO</div><h3>Polígono georreferenciado</h3><p>Delimitar o talhão parceiro (GeoJSON) e suas fileiras. Sem polígono confiável, não há índice confiável.</p></div>
+      <div class="step"><div class="num">02 · COPERNICUS</div><h3>Sentinel-2 L2A</h3><p>Buscar cenas no Copernicus Data Space, já corrigidas atmosfericamente (L2A), filtrando nuvens e sombras pela máscara SCL.</p></div>
+      <div class="step"><div class="num">03 · ÍNDICES</div><h3>NDVI + NDRE</h3><p>NDVI (B08−B04)/(B08+B04) a 10 m para vigor geral; NDRE (B08−B05)/(B08+B05) para clorofila/nitrogênio, mais sensível em dossel fechado.</p></div>
+      <div class="step"><div class="num">04 · GÊMEO</div><h3>Série que alimenta o modelo</h3><p>Mediana por fileira/talhão entra na série histórica, cruza com chuva/temperatura e calibra vigor, estresse e risco pé a pé.</p></div>
+      <div class="step"><div class="num">05 · VALIDAÇÃO</div><h3>Drone + IoT depois</h3><p>Drone (ortomosaico/NDVI de centímetros) e sensores IoT de solo validam o satélite em campo — não substituem a série longa.</p></div>
+    </div>
+    <div class="research" style="margin-top:18px">
+      <div class="card">
+        <h3>Como acoplar, na prática</h3>
+        <ul>
+          <li><b>Fonte:</b> Copernicus Data Space Ecosystem — Sentinel-2 MSI, nível L2A.</li>
+          <li><b>Resolução:</b> 10 m nas bandas do NDVI; um pixel cobre vários pés — leitura por fileira/talhão, não por planta isolada.</li>
+          <li><b>Nuvens:</b> descartar pixels nublados/sombra (SCL), compor medianas de 10–15 dias e nunca interpolar sem marcar a lacuna.</li>
+          <li><b>Cadência:</b> revisita de poucos dias; na prática, uma observação limpa a cada 1–3 semanas no período chuvoso.</li>
+          <li><b>Saída:</b> tabela datada (data, NDVI, NDRE, % pixels válidos) pronta para o gráfico e para o CSV do gêmeo.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Série NDVI × NDRE — demonstrativa</h3>
+        <canvas id="copChart" width="520" height="220" style="width:100%;height:auto" aria-label="Gráfico demonstrativo de NDVI e NDRE ao longo de 12 meses"></canvas>
+        <p class="sub" style="margin:8px 0 0">Curvas <b>simuladas</b> para mostrar o formato da entrega. Ainda não são medições Sentinel-2 de um talhão real — isso entra quando houver polígono parceiro.</p>
       </div>
     </div>
   </section>
@@ -890,6 +920,14 @@
   layout(); syncOutputs(); update(); drawChart(null);
   if(!reduced) requestAnimationFrame(loop); else draw();
 })();
+</script>
+<script>
+(function(){var c=document.getElementById('copChart');if(!c)return;var x=c.getContext('2d');
+var ndvi=[.62,.64,.66,.70,.74,.78,.80,.79,.76,.72,.68,.64],ndre=[.34,.36,.38,.42,.46,.50,.52,.51,.48,.44,.39,.35];
+function line(d,col){x.beginPath();d.forEach(function(v,i){var px=30+i*(460/11),py=200-(v-.2)*260;i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=col;x.lineWidth=3;x.stroke()}
+x.strokeStyle='rgba(120,120,120,.35)';x.lineWidth=1;for(var i=0;i<4;i++){x.beginPath();x.moveTo(30,40+i*53);x.lineTo(490,40+i*53);x.stroke()}
+line(ndvi,'#2e7d32');line(ndre,'#c98a1b');x.font='13px sans-serif';x.fillStyle='#2e7d32';x.fillText('NDVI',34,24);x.fillStyle='#c98a1b';x.fillText('NDRE',90,24);
+x.fillStyle='#888';['Jan','Abr','Jul','Out'].forEach(function(m,i){x.fillText(m,28+i*140,216)});})();
 </script>
 </body>
 </html>
