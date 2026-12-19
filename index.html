@@ -403,7 +403,7 @@
         <h3>Próximos passos</h3>
         <ul>
           <li>Publicar esta página em <b>gemeodigitalpesdecafe.com.br</b></li>
-          <li>Acoplar Copernicus Sentinel-2 (NDVI/NDRE) + série INMET ao gráfico</li>
+          <li>Acoplar Copernicus Sentinel-2 (NDVI/NDRE) + IPMet Bauru + série INMET A705 ao gráfico</li>
           <li>Instalar o primeiro kit de sensores num talhão parceiro</li>
           <li>Calibrar o modelo com uma safra inteira de observação</li>
           <li>Submeter a concepção científica do doutorado</li>
@@ -439,6 +439,39 @@
         <canvas id="copChart" width="520" height="220" style="width:100%;height:auto" aria-label="Gráfico demonstrativo de NDVI e NDRE ao longo de 12 meses"></canvas>
         <p class="sub" style="margin:8px 0 0">Curvas <b>simuladas</b> para mostrar o formato da entrega. Ainda não são medições Sentinel-2 de um talhão real — isso entra quando houver polígono parceiro.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- IPMET -->
+  <section id="ipmet">
+    <h2>IPMet Bauru: o tempo local entra no gêmeo</h2>
+    <p class="sub">O radar e a estação automática do <b>IPMet/UNESP</b> registram a chuva e o clima de Bauru há décadas. Cruzados ao Sentinel-2 e à série oficial do INMET (estação A705), eles explicam o que o dossel respondeu — e o que ele ainda vai responder. <b>Dados demonstrativos nesta fase;</b> a integração real entra com o polígono parceiro.</p>
+    <div class="pipe">
+      <div class="step"><div class="num">01 · SENTINEL-2</div><h3>Resposta do dossel</h3><p>NDVI/NDRE do Copernicus: a memória temporal do talhão, semana após semana.</p></div>
+      <div class="step"><div class="num">02 · IPMET</div><h3>Chuva que caiu aqui</h3><p>Radar meteorológico de Bauru para chuva localizada e tempestades, mais a estação automática (EMA) com série local longa e climatologia regional.</p></div>
+      <div class="step"><div class="num">03 · INMET A705</div><h3>Série oficial horária</h3><p>Temperatura, umidade, pressão, vento, radiação e chuva da estação Bauru A705, acessível pela tabela da estação e pelo BDMEP em CSV.</p></div>
+      <div class="step"><div class="num">04 · CRUZAMENTO</div><h3>Tempo × dossel</h3><p>Chuva acumulada e extremos cruzam com NDVI/NDRE para calibrar vigor, estresse hídrico e risco — sem IoT e sem verba nesta fase.</p></div>
+      <div class="step"><div class="num">05 · VALIDAÇÃO</div><h3>Drone + IoT depois</h3><p>Drone e sensores de solo validam em campo quando houver parceiro/verba — não substituem as três séries.</p></div>
+    </div>
+    <div class="research" style="margin-top:18px">
+      <div class="card">
+        <h3>Como acoplar, na prática</h3>
+        <ul>
+          <li><b>IPMet:</b> radar de Bauru + EMA; a análise de outono/2026 do IPMet usa a EMA de 2001 a 2026 e climatologia de Bauru de 1981–2009.</li>
+          <li><b>INMET:</b> estação A705, série oficial horária; histórico pelo BDMEP em CSV.</li>
+          <li><b>Sentinel-2:</b> NDVI/NDRE datados, com % de pixels válidos, na mesma tabela do cruzamento.</li>
+          <li><b>Saída:</b> gráfico chuva acumulada × NDVI/NDRE, pronto para o pré-doutorado.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Chuva × NDVI — demonstrativo</h3>
+        <canvas id="ipmetChart" width="520" height="220" style="width:100%;height:auto" aria-label="Gráfico demonstrativo de chuva acumulada e NDVI ao longo de 12 meses"></canvas>
+        <p class="sub" style="margin:8px 0 0">Curvas <b>simuladas</b> para mostrar o formato da entrega. Ainda não são medições IPMet/INMET/Sentinel-2 de um talhão real.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Rigor científico: não contar o mesmo dado duas vezes</h3>
+      <p class="sub" style="margin:0">A estação INMET A705 foi instalada na sede do IPMet, em parceria, em operação desde 30/08/2001. Antes de tratar IPMet e INMET como fontes independentes, vamos confirmar se são sensores distintos ou a mesma estação — senão o projeto conta o mesmo dado duas vezes. Isso é rigor, e banca gosta.</p>
     </div>
   </section>
 
@@ -927,6 +960,15 @@ var ndvi=[.62,.64,.66,.70,.74,.78,.80,.79,.76,.72,.68,.64],ndre=[.34,.36,.38,.42
 function line(d,col){x.beginPath();d.forEach(function(v,i){var px=30+i*(460/11),py=200-(v-.2)*260;i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=col;x.lineWidth=3;x.stroke()}
 x.strokeStyle='rgba(120,120,120,.35)';x.lineWidth=1;for(var i=0;i<4;i++){x.beginPath();x.moveTo(30,40+i*53);x.lineTo(490,40+i*53);x.stroke()}
 line(ndvi,'#2e7d32');line(ndre,'#c98a1b');x.font='13px sans-serif';x.fillStyle='#2e7d32';x.fillText('NDVI',34,24);x.fillStyle='#c98a1b';x.fillText('NDRE',90,24);
+x.fillStyle='#888';['Jan','Abr','Jul','Out'].forEach(function(m,i){x.fillText(m,28+i*140,216)});})();
+</script>
+<script>
+(function(){var c=document.getElementById('ipmetChart');if(!c)return;var x=c.getContext('2d');
+var rain=[210,190,160,90,50,30,20,35,80,130,170,200],ndvi=[.62,.64,.66,.70,.74,.78,.80,.79,.76,.72,.68,.64];
+x.strokeStyle='rgba(120,120,120,.35)';x.lineWidth=1;for(var i=0;i<4;i++){x.beginPath();x.moveTo(30,40+i*53);x.lineTo(490,40+i*53);x.stroke()}
+rain.forEach(function(v,i){var px=36+i*(448/11),h=v/220*150;x.fillStyle='rgba(30,110,180,.55)';x.fillRect(px-9,200-h,18,h)});
+x.beginPath();ndvi.forEach(function(v,i){var px=36+i*(448/11),py=200-(v-.2)*260;i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle='#2e7d32';x.lineWidth=3;x.stroke();
+x.font='13px sans-serif';x.fillStyle='#1e6eb4';x.fillText('Chuva (mm)',34,24);x.fillStyle='#2e7d32';x.fillText('NDVI',130,24);
 x.fillStyle='#888';['Jan','Abr','Jul','Out'].forEach(function(m,i){x.fillText(m,28+i*140,216)});})();
 </script>
 </body>
