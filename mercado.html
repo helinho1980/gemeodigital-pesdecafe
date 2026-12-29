@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado x Lavoura — Gêmeo Digital dos Pés de Café</title>
+<meta name="description" content="Painel demonstrativo que cruza vigor do talhão, clima e mercado do café: Coffee C (Nova York), dólar, estoques e cenários preditivos com incerteza. Só talhões sem desmatamento.">
+<style>
+:root{--bg:#0d1f16;--card:#14301f;--card2:#1a3d28;--ink:#f2f7ee;--mut:#b9cfb4;--acc:#e8b64c;--grn:#7fd069;--red:#ef8354;--blu:#6ec3df}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#0d1f16,#10281b);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--acc)} .back{display:inline-block;margin:8px 0 18px;text-decoration:none;font-weight:600}
+h1{font-size:clamp(28px,6vw,46px);margin:0 0 8px;line-height:1.1}
+.lead{color:var(--mut);font-size:clamp(15px,2.6vw,18px);max-width:760px}
+.badge{display:inline-block;background:#3a2c07;color:#ffd97a;border:1px solid var(--acc);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;margin:10px 0}
+.rule{background:#123524;border-left:5px solid var(--grn);padding:12px 16px;border-radius:10px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--card);border:1px solid #26513a;border-radius:16px;padding:16px}
+.card small{color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.card b{display:block;font-size:30px;margin:6px 0 2px}
+.up{color:var(--grn)} .down{color:var(--red)} .card p{color:var(--mut);margin:4px 0 0;font-size:14px}
+section{background:var(--card);border:1px solid #26513a;border-radius:18px;padding:20px;margin:18px 0}
+h2{margin:0 0 6px;font-size:clamp(20px,4vw,28px)} .sub{color:var(--mut);margin:0 0 14px}
+canvas{width:100%;height:auto;display:block;background:#0f2a1a;border-radius:12px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--mut);font-size:14px;margin-top:10px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.gauge{height:22px;border-radius:999px;background:linear-gradient(90deg,#7fd069,#e8b64c,#ef8354);position:relative;margin:18px 0 8px}
+.needle{position:absolute;top:-7px;width:6px;height:36px;background:#fff;border-radius:3px;left:62%;box-shadow:0 0 0 2px #0d1f16}
+.scale{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.scen .card{background:var(--card2)}
+.band{height:10px;background:#0f2a1a;border-radius:999px;position:relative;margin:12px 0}
+.band i{position:absolute;top:0;height:10px;border-radius:999px;background:var(--blu);opacity:.75}
+footer{color:var(--mut);font-size:14px;margin-top:28px;line-height:1.6}
+@media(max-width:560px){.card b{font-size:25px}section{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/">← Voltar ao Gêmeo Digital dos Pés de Café</a>
+<h1>📈 Mercado x Lavoura</h1>
+<p class="lead">O gêmeo olha a planta <b>e</b> o mercado: vigor do talhão por satélite e clima cruzados com o Coffee C da bolsa de Nova York, o dólar e os estoques — para enxergar cenários, não para prometer preço.</p>
+<span class="badge">⚠️ V1 DEMONSTRATIVA — dados simulados, sem fonte em tempo real</span>
+<div class="rule">🌳 <b>Regra do projeto:</b> só monitoramos talhões que <b>não sejam fruto de desmatamento</b>. Café com futuro se planta com respeito — pela terra, pela mata e por quem vive dela.</div>
+
+<div class="grid">
+<div class="card"><small>Coffee C · ICE Nova York</small><b>US$ 3,42/lb</b><span class="up">▲ 1,8% (simulado)</span><p>Preço internacional do arábica.</p></div>
+<div class="card"><small>Dólar / Real</small><b>R$ 5,48</b><span class="down">▼ 0,4% (simulado)</span><p>Câmbio mexe no preço interno da saca.</p></div>
+<div class="card"><small>Vigor do talhão · NDVI</small><b>0,71</b><span class="down">▼ 0,03 no mês (simulado)</span><p>Sentinel-2, por talhão — só sem desmatamento.</p></div>
+<div class="card"><small>Clima · risco geada/seca</small><b>Moderado</b><span>IPMet/INMET (simulado)</span><p>Geada e seca pressionam a oferta.</p></div>
+<div class="card"><small>Estoques / exportação</small><b>Baixos</b><span>Cecafé/CONAB (simulado)</span><p>Estoque baixo amplifica qualquer susto.</p></div>
+</div>
+
+<section>
+<h2>Vigor do talhão x preço no tempo</h2>
+<p class="sub">Série <b>demonstrativa</b> de 12 meses. A leitura que o projeto quer validar: quando o vigor cai e o clima aperta, o preço costuma reagir <b>semanas depois</b> — essa defasagem é o coração da análise preditiva.</p>
+<canvas id="chart" width="1000" height="420" aria-label="Gráfico demonstrativo de vigor do talhão e preço do café"></canvas>
+<div class="legend"><span><i class="dot" style="background:#7fd069"></i>Vigor NDVI (simulado)</span><span><i class="dot" style="background:#e8b64c"></i>Coffee C (simulado)</span><span>Faixa azul = incerteza do cenário</span></div>
+</section>
+
+<section>
+<h2>🌡️ Termômetro de risco</h2>
+<p class="sub">Combina vigor, clima e estoque numa leitura só. Hoje, no cenário demonstrativo: <b>atenção</b> — vigor caindo com estoque baixo.</p>
+<div class="gauge"><div class="needle"></div></div>
+<div class="scale"><span>🟢 Oferta folgada</span><span>🟡 Atenção</span><span>🔴 Pressão forte</span></div>
+<p class="sub" style="margin-top:14px">🚨 <b>Janela de atenção (regra demonstrativa):</b> vigor caiu + risco de geada/seca + estoque baixo = acompanhar de perto nas próximas semanas.</p>
+</section>
+
+<section>
+<h2>Cenários preditivos — com incerteza visível</h2>
+<p class="sub">Cenários <b>simulados</b> para mostrar o formato. Não é previsão, não é recomendação de investimento: é o gêmeo aprendendo a cruzar lavoura e mercado.</p>
+<div class="scen">
+<div class="card"><small>Cenário A · clima normaliza</small><b>Preço estável</b><div class="band"><i style="left:35%;width:30%"></i></div><p>Chuva volta, vigor recupera, pressão some.</p></div>
+<div class="card"><small>Cenário B · seca persiste</small><b>Pressão de alta</b><div class="band"><i style="left:55%;width:40%"></i></div><p>Vigor segue caindo e o estoque baixo amplifica.</p></div>
+<div class="card"><small>Cenário C · safra cheia</small><b>Pressão de baixa</b><div class="band"><i style="left:5%;width:35%"></i></div><p>Oferta forte e dólar calmo aliviam o preço.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Como isso amadurece</h2>
+<p class="sub"><b>v1 (esta página):</b> painel demonstrativo rotulado. <b>v2:</b> série histórica real e correlações clima x preço com defasagem. <b>v3:</b> modelo preditivo simples, sempre com intervalo de incerteza — e só com fonte de mercado licenciada.</p>
+</section>
+
+<footer>
+Gêmeo Digital dos Pés de Café · <a href="mailto:contato@gemeodigitalpesdecafe.com.br">contato@gemeodigitalpesdecafe.com.br</a><br>
+Dados desta página são demonstrativos/simulados e não constituem previsão de preço nem recomendação de investimento.
+</footer>
+</div>
+<script>
+const c=document.getElementById('chart'),x=c.getContext('2d');
+const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const vigor=[.78,.80,.79,.76,.74,.72,.70,.68,.69,.71,.70,.71];
+const preco=[2.85,2.92,3.01,2.97,3.08,3.18,3.30,3.42,3.38,3.35,3.39,3.42];
+const W=c.width,H=c.height,P=56;
+x.strokeStyle='#26513a';x.fillStyle='#b9cfb4';x.font='15px system-ui';
+for(let i=0;i<5;i++){const y=P+i*(H-2*P)/4;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();}
+meses.forEach((m,i)=>{x.fillText(m,P+i*(W-2*P)/11-12,H-18);});
+function linha(dados,min,max,cor){x.strokeStyle=cor;x.lineWidth=4;x.beginPath();dados.forEach((v,i)=>{const px=P+i*(W-2*P)/11,py=H-P-(v-min)/(max-min)*(H-2*P);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();x.fillStyle=cor;dados.forEach((v,i)=>{const px=P+i*(W-2*P)/11,py=H-P-(v-min)/(max-min)*(H-2*P);x.beginPath();x.arc(px,py,5,0,7);x.fill();});}
+// faixa de incerteza do preço
+x.fillStyle='rgba(110,195,223,.22)';x.beginPath();
+preco.forEach((v,i)=>{const px=P+i*(W-2*P)/11,py=H-P-((v+.14)-2.6)/(3.7-2.6)*(H-2*P);i?x.lineTo(px,py):x.moveTo(px,py);});
+[...preco].reverse().forEach((v,j)=>{const i=11-j,px=P+i*(W-2*P)/11,py=H-P-((v-.14)-2.6)/(3.7-2.6)*(H-2*P);x.lineTo(px,py);});
+x.closePath();x.fill();
+linha(vigor,.6,.85,'#7fd069');linha(preco,2.6,3.7,'#e8b64c');
+</script>
+</body>
+</html>
